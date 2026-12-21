@@ -40,7 +40,7 @@ h1.w{font-size:clamp(58px,21vw,150px);margin-top:auto;padding-top:32px}
 .rail::-webkit-scrollbar{display:none}
 .item{flex:none;width:min(62vw,260px);scroll-snap-align:start;text-decoration:none}
 .item .ph{position:relative;overflow:hidden;aspect-ratio:1/1;background:#eef1ff;color:var(--blue);display:grid;place-items:center;font-size:19px}
-.item .meta{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:20px}
+.item .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:10px;font-size:20px;line-height:1.15}
 .item .meta b{color:var(--blue);font-weight:400;flex:none}
 .arrows{display:flex;gap:8px;margin-top:18px}
 .arrows button{width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);display:grid;place-items:center;cursor:pointer}
@@ -96,75 +96,76 @@ a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:3px}
 /* ---- Sheet sync ----
    SHEET_CSV: the "サイト用" tab's Publish-to-web CSV URL. Empty = use SNAPSHOT below. */
 const SHEET_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vSq30izjDXTFg-raBz4KYJRsPG0IxYuby6hltMIF9mczw3e7-ZSZV-aa6GxRUh-ENRYxF2HVwAPRqiI/pub?gid=447026086&single=true&output=csv";
-const SNAPSHOT=`id,price,sold,listed,sold_date
-m90881105739,6500,TRUE,2026-07-01,2026-07-16
-m30186088286,3500,TRUE,2026-06-16,2026-08-23
-m27546267640,4000,FALSE,2026-06-16,
-m33108322865,6000,TRUE,2026-07-01,2026-07-13
-m49409008196,5000,TRUE,2026-07-01,2026-07-14
-m85212358936,7100,TRUE,2026-07-16,2026-08-24
-m22765666081,4000,TRUE,2026-06-01,2026-08-24
-m48976179113,6500,TRUE,2026-08-28,2026-08-30
-m94995312692,3900,TRUE,2026-08-28,2026-10-23
-m77191555253,8500,TRUE,2026-08-30,2026-09-06
-m66965622943,5500,TRUE,2026-08-30,2026-09-06
-m10325834963,3700,TRUE,2026-09-02,2026-09-14
-m16564861194,10300,TRUE,2026-09-04,2026-09-14
-m80166352763,5800,TRUE,2026-09-07,2026-09-14
-m69629693721,4900,TRUE,2026-09-09,2026-09-11
-m67195819232,6200,TRUE,2026-09-16,2026-11-02
-m77075974898,8100,TRUE,2026-09-15,2026-10-05
-m38923635807,5600,TRUE,2026-09-18,2026-10-18
-m27188793981,7100,TRUE,2026-09-18,2026-10-05
-m10688996250,4500,TRUE,2026-09-20,2026-11-27
-m64125790281,4500,TRUE,2026-10-08,2026-10-31
-m73587809022,4200,TRUE,2026-10-08,2026-11-09
-m75183485490,5100,TRUE,2026-10-08,2026-10-31
-m74225853423,7100,TRUE,2026-10-19,2026-10-19
-m46008658025,7100,TRUE,2026-10-19,2026-11-25
-m38517555325,6900,TRUE,2026-10-19,2026-11-02
-m50722733470,7000,TRUE,2026-10-19,2026-11-05
-m41610114572,3500,TRUE,2026-10-19,2026-12-15
-m48224971673,7900,TRUE,2026-11-17,2026-11-18
-m56659733395,8400,TRUE,2026-11-08,2026-11-10
-m98941015822,7100,TRUE,2026-11-12,2026-11-12
-m72325714692,5000,TRUE,2026-11-11,2026-11-22
-m74872018046,3560,TRUE,2026-11-11,2026-12-14
-m79742306688,11500,TRUE,2026-11-11,2026-11-13
-m39570741952,5800,TRUE,2026-11-11,2026-11-18
-m89481492056,8100,TRUE,2026-11-29,2026-11-30
-m17195117219,6100,TRUE,2026-11-11,2026-11-19
-m44950006124,3500,FALSE,2026-11-11,
-m23182463281,5800,TRUE,2026-11-11,2026-11-18
-m62682903551,3000,FALSE,2026-11-18,
-m94669556335,6800,TRUE,2026-11-15,2026-11-18
-m78294053254,5800,TRUE,2026-11-17,2026-12-20
-m90280439148,6600,TRUE,2026-12-01,2026-12-14
-m82442499540,3800,TRUE,2026-11-18,2026-12-20
-m42950299539,8100,TRUE,2026-12-01,2026-12-15
-m99711052080,8400,FALSE,2026-11-30,
-m94974032109,5500,FALSE,2026-11-18,
-m99393640262,7500,FALSE,2026-11-29,
-m76498161214,5900,FALSE,2026-12-01,
-m35014767178,6400,TRUE,2026-11-29,2026-12-20
-m41900536224,5100,TRUE,2026-12-01,2026-12-07
-m79011571009,3300,FALSE,2026-12-01,
-m67048895117,4900,FALSE,2026-11-30,
-m92327333609,8600,TRUE,2026-11-30,2026-12-07
-m14136344968,6000,TRUE,2026-11-30,2026-12-20
-m41170072429,7500,TRUE,2026-12-01,2026-12-01
-m88851072522,6300,TRUE,2026-12-02,2026-12-15`;
+const SNAPSHOT=`id,price,sold,listed,sold_date,name
+m90881105739,6500,TRUE,2026-07-01,2026-07-16,adidas Boro Sweat / Light Blue
+m30186088286,3500,TRUE,2026-06-16,2026-08-23,Tommy Hilfiger Boro Sweat
+m27546267640,4000,FALSE,2026-06-16,,
+m33108322865,6000,TRUE,2026-07-01,2026-07-13,NIKE Boro Sweat / White
+m49409008196,5000,TRUE,2026-07-01,2026-07-14,Tasmanian Devil Boro Long Tee
+m85212358936,7100,TRUE,2026-07-16,2026-08-24,Champion Boro Sweat / White
+m22765666081,4000,TRUE,2026-06-01,2026-08-24,
+m48976179113,6500,TRUE,2026-08-28,2026-08-30,Champion Boro Sweat / White
+m94995312692,3900,TRUE,2026-08-28,2026-10-23,Champion Boro Sweat / Blue
+m77191555253,8500,TRUE,2026-08-30,2026-09-06,adidas Boro Sweat / White
+m66965622943,5500,TRUE,2026-08-30,2026-09-06,adidas Boro Sweat / Black
+m10325834963,3700,TRUE,2026-09-02,2026-09-14,Champion Boro Sweat / White
+m16564861194,10300,TRUE,2026-09-04,2026-09-14,Champion Boro Sweat / Navy
+m80166352763,5800,TRUE,2026-09-07,2026-09-14,Champion Boro Sweat / White
+m69629693721,4900,TRUE,2026-09-09,2026-09-11,adidas Boro Long Tee / Black
+m67195819232,6200,TRUE,2026-09-16,2026-11-02,90s adidas Boro Sweat / Black
+m77075974898,8100,TRUE,2026-09-15,2026-10-05,00s Champion Boro Sweat / Navy
+m38923635807,5600,TRUE,2026-09-18,2026-10-18,00s Champion Boro Sweat / Gray
+m27188793981,7100,TRUE,2026-09-18,2026-10-05,Champion Boro Sweat / Black
+m10688996250,4500,TRUE,2026-09-20,2026-11-27,adidas Boro Sweat / Black
+m64125790281,4500,TRUE,2026-10-08,2026-10-31,
+m73587809022,4200,TRUE,2026-10-08,2026-11-09,Y2K Champion Boro Long Tee
+m75183485490,5100,TRUE,2026-10-08,2026-10-31,
+m74225853423,7100,TRUE,2026-10-19,2026-10-19,adidas Boro Sweat / Black
+m46008658025,7100,TRUE,2026-10-19,2026-11-25,90s Champion Boro Sweat / Navy
+m38517555325,6900,TRUE,2026-10-19,2026-11-02,00s Champion Boro Sweat / Blue
+m50722733470,7000,TRUE,2026-10-19,2026-11-05,Champion Boro Sweat / Navy
+m41610114572,3500,TRUE,2026-10-19,2026-12-15,Champion Boro Sweat / Blue
+m48224971673,7900,TRUE,2026-11-17,2026-11-18,adidas Boro Sweat / Navy
+m56659733395,8400,TRUE,2026-11-08,2026-11-10,adidas Boro Sweat / Black
+m98941015822,7100,TRUE,2026-11-12,2026-11-12,adidas Boro Sweat / Black
+m72325714692,5000,TRUE,2026-11-11,2026-11-22,adidas Boro Sweat / Black
+m74872018046,3560,TRUE,2026-11-11,2026-12-14,
+m79742306688,11500,TRUE,2026-11-11,2026-11-13,adidas Boro Setup / Black
+m39570741952,5800,TRUE,2026-11-11,2026-11-18,adidas Boro Sweat / Gray
+m89481492056,8100,TRUE,2026-11-29,2026-11-30,adidas Boro Sweat / Black
+m17195117219,6100,TRUE,2026-11-11,2026-11-19,adidas Boro Hoodie / Black
+m44950006124,3500,FALSE,2026-11-11,,Champion Boro Sweat / Blue
+m23182463281,5800,TRUE,2026-11-11,2026-11-18,adidas Cropped Boro Sweat / White
+m62682903551,3000,FALSE,2026-11-18,,Champion Cropped Boro Sweat / Gray
+m94669556335,6800,TRUE,2026-11-15,2026-11-18,adidas Boro Sweat / Black
+m78294053254,5800,TRUE,2026-11-17,2026-12-20,Champion Boro Sweat / Black
+m90280439148,6600,TRUE,2026-12-01,2026-12-14,
+m82442499540,3800,TRUE,2026-11-18,2026-12-20,NIKE Boro Sweat / Black
+m42950299539,8100,TRUE,2026-12-01,2026-12-15,adidas Boro Sweat / Black
+m99711052080,8400,FALSE,2026-11-30,,adidas Boro Sweat / Black
+m94974032109,5500,FALSE,2026-11-18,,NIKE Boro Sweat / Blue
+m99393640262,7500,FALSE,2026-11-29,,00s adidas Boro Hoodie / Black
+m76498161214,5900,FALSE,2026-12-01,,adidas Boro Sweat / Navy
+m35014767178,6400,TRUE,2026-11-29,2026-12-20,adidas Boro Sweat / Gray
+m41900536224,5100,TRUE,2026-12-01,2026-12-07,
+m79011571009,3300,FALSE,2026-12-01,,adidas Boro Hoodie / Green
+m67048895117,4900,FALSE,2026-11-30,,adidas Boro Sweat / Black
+m92327333609,8600,TRUE,2026-11-30,2026-12-07,
+m14136344968,6000,TRUE,2026-11-30,2026-12-20,00s adidas Boro Sweat / Navy
+m41170072429,7500,TRUE,2026-12-01,2026-12-01,adidas Boro Hoodie / Black
+m88851072522,6300,TRUE,2026-12-02,2026-12-15,90s adidas Boro Sweat / Red`;
 const parseCSV=t=>{const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
  else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=c}
  if(f!==""||row.length){row.push(f);rows.push(row)}return rows};
 const toItems=csv=>{const [h,...r]=parseCSV(csv.trim());const k=n=>h.indexOf(n);
  const all=r.filter(x=>/^m\d+$/.test((x[k("id")]||"").trim())).map(x=>{const sold=String(x[k("sold")]).toUpperCase()==="TRUE",sd=(x[k("sold_date")]||"").trim();
-  return{id:x[k("id")].trim(),price:+String(x[k("price")]).replace(/[^\d]/g,"")||0,listed:(x[k("listed")]||"").trim(),soldDate:sd,sold,stock:!sold&&!sd}})
+  return{id:x[k("id")].trim(),price:+String(x[k("price")]).replace(/[^\d]/g,"")||0,listed:(x[k("listed")]||"").trim(),soldDate:sd,sold,stock:!sold&&!sd,name:(x[k("name")]||"").trim()}})
  .sort((a,b)=>a.listed.localeCompare(b.listed)).map((x,i)=>({...x,no:String(i+1).padStart(3,"0")}));
  return all.filter(x=>x.sold||x.stock)};
 const loadItems=async()=>{if(SHEET_CSV){try{const r=await fetch(SHEET_CSV,{cache:"no-store"});if(r.ok){const it=toItems(await r.text());if(it.length)return it}}catch(e){}}return null};
 const SNAP_ITEMS=toItems(SNAPSHOT);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MON=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
 let NEWS;const setNews=items=>{const now=new Date(),ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
  const last=items.filter(x=>x.sold&&x.soldDate).map(x=>x.soldDate).sort().pop()||"";
@@ -185,7 +186,7 @@ const rail=document.getElementById("rail");
 const IMG=id=>`https://static.mercdn.net/item/detail/orig/photos/${id}_1.jpg`;
 const hero=document.querySelector(".photo");
 const drawRail=items=>{const l=items.filter(x=>x.stock).sort((a,b)=>b.listed.localeCompare(a.listed)||b.no.localeCompare(a.no)).slice(0,8);
- rail.innerHTML=l.map(x=>`<a class="item" href="https://jp.mercari.com/item/${x.id}" rel="noopener"><div class="ph">Item photo<img src="${IMG(x.id)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="meta"><span>N°${x.no}</span><b>¥${x.price.toLocaleString("ja-JP")}</b></div></a>`).join("")};
+ rail.innerHTML=l.map(x=>`<a class="item" href="https://jp.mercari.com/item/${x.id}" rel="noopener"><div class="ph">Item photo<img src="${IMG(x.id)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="meta"><span>${x.name?esc(x.name):"N°"+x.no}</span><b>¥${x.price.toLocaleString("ja-JP")}</b></div></a>`).join("")};
 const drawHero=items=>{const x=items.filter(x=>x.stock).sort((a,b)=>b.listed.localeCompare(a.listed))[0];if(x)hero.innerHTML=`<img src="${IMG(x.id)}" alt="" onerror="this.remove()">`};
 drawRail(SNAP_ITEMS);drawHero(SNAP_ITEMS);
 loadItems().then(it=>{if(it){setNews(it);drawRail(it);drawHero(it)}});

@@ -66,24 +66,7 @@ a:focus-visible{outline:3px solid #111;outline-offset:2px}
 </div>
 <div>
 <p class="lead">BORO STUDIO takes used sweatshirts from Champion, adidas, NIKE and more, and cuts them into boro pieces by hand.</p>
-<p class="lead">Every hole is made with scissors, one at a time. No machines, no templates. So no two pieces ever come out the same.</p>
 </div>
-</div></section>
-
-<section style="padding-top:0"><div class="in">
-<p class="lab">process</p>
-<ul class="proc">
-<li><b>find</b><span>Used sweats from the 90s and 00s, picked one by one.</span></li>
-<li><b>cut</b><span>Scissors only. About 30 minutes on every piece.</span></li>
-<li><b>list</b><span>One piece, one listing. When it sells, it's gone.</span></li>
-</ul>
-</div></section>
-
-<section style="padding-block:0"><div class="nums">
-<div><strong id="soldN">40+</strong>Pieces sold</div>
-<div><strong id="stockN">9</strong>In stock now</div>
-<div><strong>1/1</strong>Every piece is one of one</div>
-<div><strong>30<br>MIN</strong>Of cutting per piece</div>
 </div></section>
 
 <section class="buy"><div class="in">
@@ -175,9 +158,6 @@ const toItems=csv=>{const [h,...r]=parseCSV(csv.trim());const k=n=>h.indexOf(n);
  return all.filter(x=>x.sold||x.stock)};
 const loadItems=async()=>{if(SHEET_CSV){try{const r=await fetch(SHEET_CSV,{cache:"no-store"});if(r.ok){const it=toItems(await r.text());if(it.length)return it}}catch(e){}}return null};
 const SNAP_ITEMS=toItems(SNAPSHOT);
-const draw=items=>{const s=items.filter(x=>x.sold).length,k=items.filter(x=>x.stock).length;document.getElementById("soldN").textContent=(Math.floor(s/10)*10)+"+";document.getElementById("stockN").textContent=k};
-draw(SNAP_ITEMS);
-loadItems().then(it=>{if(it)draw(it)});
 }
 </script>
 </body>

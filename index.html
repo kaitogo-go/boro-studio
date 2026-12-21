@@ -30,7 +30,8 @@ h1.w{font-size:clamp(58px,21vw,150px);margin-top:auto;padding-top:32px}
 @keyframes bl{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.cur,.blink{animation:none}.blink{color:#ff2b2b}}
 .circle{flex:none;width:72px;height:72px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center}
-.photo{height:min(118vw,640px);background:#d9e0ff;color:var(--blue);display:grid;place-items:center;font-size:20px}
+.ph img,.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo{position:relative;overflow:hidden;height:min(118vw,640px);background:#d9e0ff;color:var(--blue);display:grid;place-items:center;font-size:20px}
 .drops{padding-block:32px 36px}
 .head{display:flex;align-items:baseline;justify-content:space-between;color:var(--blue)}
 .head h2{font-size:28px}
@@ -38,7 +39,7 @@ h1.w{font-size:clamp(58px,21vw,150px);margin-top:auto;padding-top:32px}
 .rail::before,.rail::after{content:"";flex:none;width:calc(max(16px,5vw) - 12px)}
 .rail::-webkit-scrollbar{display:none}
 .item{flex:none;width:min(62vw,260px);scroll-snap-align:start;text-decoration:none}
-.item .ph{aspect-ratio:4/5;background:#eef1ff;color:var(--blue);display:grid;place-items:center;font-size:19px}
+.item .ph{position:relative;overflow:hidden;aspect-ratio:1/1;background:#eef1ff;color:var(--blue);display:grid;place-items:center;font-size:19px}
 .item .meta{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:20px}
 .item .meta b{color:var(--blue);font-weight:400;flex:none}
 .arrows{display:flex;gap:8px;margin-top:18px}
@@ -73,7 +74,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:3px}
 <div class="rail" id="rail"></div>
 <div class="in">
 <div class="arrows"><button id="prev" aria-label="Previous items"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5"/></svg></button><button id="next" aria-label="Next items"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div>
-<p class="note">Photos are placeholders. Stock and prices come from the sheet. Each item opens its Mercari listing.</p>
+<p class="note">Each item opens its Mercari listing.</p>
 </div>
 </section>
 
@@ -181,10 +182,13 @@ const type=()=>{if(li>=lines.length){rows[li-1].appendChild(cur);setTimeout(()=>
 const L=lines[li].join(""),d=rows[li];if(ci<=L.length){d.textContent=L.slice(0,ci);d.appendChild(cur);ci++;setTimeout(type,55)}else{done(d,lines[li]);li++;ci=0;setTimeout(type,420)}};
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){rows.forEach((d,i)=>done(d,lines[i]));rows[2].appendChild(cur)}else type();
 const rail=document.getElementById("rail");
+const IMG=id=>`https://static.mercdn.net/item/detail/orig/photos/${id}_1.jpg`;
+const hero=document.querySelector(".photo");
 const drawRail=items=>{const l=items.filter(x=>x.stock).sort((a,b)=>b.listed.localeCompare(a.listed)||b.no.localeCompare(a.no)).slice(0,8);
- rail.innerHTML=l.map(x=>`<a class="item" href="https://jp.mercari.com/item/${x.id}" rel="noopener"><div class="ph">Item photo</div><div class="meta"><span>N°${x.no}</span><b>¥${x.price.toLocaleString("ja-JP")}</b></div></a>`).join("")};
-drawRail(SNAP_ITEMS);
-loadItems().then(it=>{if(it){setNews(it);drawRail(it)}});
+ rail.innerHTML=l.map(x=>`<a class="item" href="https://jp.mercari.com/item/${x.id}" rel="noopener"><div class="ph">Item photo<img src="${IMG(x.id)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="meta"><span>N°${x.no}</span><b>¥${x.price.toLocaleString("ja-JP")}</b></div></a>`).join("")};
+const drawHero=items=>{const x=items.filter(x=>x.stock).sort((a,b)=>b.listed.localeCompare(a.listed))[0];if(x)hero.innerHTML=`<img src="${IMG(x.id)}" alt="" onerror="this.remove()">`};
+drawRail(SNAP_ITEMS);drawHero(SNAP_ITEMS);
+loadItems().then(it=>{if(it){setNews(it);drawRail(it);drawHero(it)}});
 const step=d=>{const c=rail.querySelector(".item");rail.scrollBy({left:d*((c?.offsetWidth||240)+12),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
 document.getElementById("prev").addEventListener("click",()=>step(-1));
 document.getElementById("next").addEventListener("click",()=>step(1));

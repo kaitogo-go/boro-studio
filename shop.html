@@ -84,7 +84,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:2px}
 <main class="in">
 <p class="count" id="count" aria-live="polite"></p>
 <div class="grid" id="grid"></div>
-<p class="note">Each piece opens its Mercari listing.</p>
+<p class="note">Tap a piece for photos and the Mercari link.</p>
 </main>
 
 <footer id="about"><div class="in" style="display:flex;flex-direction:column;gap:16px">
@@ -178,11 +178,11 @@ const render=()=>{
  const key=x=>(x.sold?x.soldDate:x.listed)||x.listed;
  l=[...l].sort(s==="low"?(a,b)=>a.price-b.price:s==="high"?(a,b)=>b.price-a.price:(a,b)=>key(b).localeCompare(key(a))||b.no.localeCompare(a.no));
  document.getElementById("count").textContent=`> ${l.length} pieces  [${live?"live":"cached"}]`;
- document.getElementById("grid").innerHTML=l.length?l.map(x=>`<a class="card${x.sold?" sold":""}" href="https://jp.mercari.com/item/${x.id}" rel="noopener">
+ document.getElementById("grid").innerHTML=l.length?l.map(x=>`<a class="card${x.sold?" sold":""}" href="item.html?id=${x.id}">
 <div class="ph"><span class="no">N°${x.no}</span>Item photo<img src="${IMG(x.id)}" alt="" loading="lazy" onerror="this.remove()">${x.sold?'<span class="stamp">SOLD</span>':""}</div>
 <span class="nm">${x.name?esc(x.name):"N°"+x.no}</span>
 <div class="row"><span>N°${x.no}</span><b>${yen(x.price)}</b></div>
-<span class="go">${x.sold?"sold out":"view on mercari →"}</span></a>`).join(""):'<p class="empty">> no pieces here yet_</p>';
+<span class="go">${x.sold?"sold out":"view details →"}</span></a>`).join(""):'<p class="empty">> no pieces here yet_</p>';
  return n};
 const bind=(attr,set)=>document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.addEventListener("click",()=>{
  document.querySelectorAll(`[data-${attr}]`).forEach(o=>o.setAttribute("aria-pressed",o===b));set(b.dataset[attr]);render()}));

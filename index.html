@@ -74,7 +74,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:3px}
 <div class="rail" id="rail"></div>
 <div class="in">
 <div class="arrows"><button id="prev" aria-label="Previous items"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5"/></svg></button><button id="next" aria-label="Next items"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div>
-<p class="note">Each item opens its Mercari listing.</p>
+<p class="note">Tap a piece for photos and the Mercari link.</p>
 </div>
 </section>
 
@@ -186,7 +186,7 @@ const rail=document.getElementById("rail");
 const IMG=id=>`https://static.mercdn.net/item/detail/orig/photos/${id}_1.jpg`;
 const hero=document.querySelector(".photo");
 const drawRail=items=>{const l=items.filter(x=>x.stock).sort((a,b)=>b.listed.localeCompare(a.listed)||b.no.localeCompare(a.no)).slice(0,8);
- rail.innerHTML=l.map(x=>`<a class="item" href="https://jp.mercari.com/item/${x.id}" rel="noopener"><div class="ph">Item photo<img src="${IMG(x.id)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="meta"><span>${x.name?esc(x.name):"N°"+x.no}</span><b>¥${x.price.toLocaleString("ja-JP")}</b></div></a>`).join("")};
+ rail.innerHTML=l.map(x=>`<a class="item" href="item.html?id=${x.id}"><div class="ph">Item photo<img src="${IMG(x.id)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="meta"><span>${x.name?esc(x.name):"N°"+x.no}</span><b>¥${x.price.toLocaleString("ja-JP")}</b></div></a>`).join("")};
 const drawHero=items=>{const x=items.filter(x=>x.stock).sort((a,b)=>b.listed.localeCompare(a.listed))[0];if(x)hero.innerHTML=`<img src="${IMG(x.id)}" alt="" onerror="this.remove()">`};
 drawRail(SNAP_ITEMS);drawHero(SNAP_ITEMS);
 loadItems().then(it=>{if(it){setNews(it);drawRail(it);drawHero(it)}});

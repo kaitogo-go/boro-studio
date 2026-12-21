@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Item | BORO STUDIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#1c3fff;--l:#eef1ff;--red:#ff2b2b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#111;font:20px/1.25 VT323,ui-monospace,Menlo,monospace;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.in{max-width:1100px;margin:0 auto;padding-left:max(16px,5vw,env(safe-area-inset-left,0px));padding-right:max(16px,5vw,env(safe-area-inset-right,0px))}
+.w,.logo{font-family:Archivo,Arial,sans-serif}
+.w{font-weight:900;font-stretch:125%;letter-spacing:-.03em;line-height:.95;margin:0}
+.top{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px}
+nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:16px;font-weight:800;font-stretch:125%;text-decoration:none}
+nav div{display:flex}
+nav div a{height:44px;display:inline-flex;align-items:center;padding:0 12px;font-size:20px;text-decoration:none}
+.crumb{margin:6px 0 0;font-size:19px;opacity:.9}
+.crumb a{text-decoration:none}
+.wrap{display:grid;gap:24px;padding-top:16px;padding-bottom:40px}
+.gal{position:relative}
+.frame{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--l)}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:none;width:100%;aspect-ratio:1/1;scroll-snap-align:start;position:relative;display:grid;place-items:center;color:var(--blue)}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sold .slide img{filter:grayscale(1)}
+.cnt{position:absolute;right:10px;bottom:10px;background:var(--blue);color:#fff;padding:2px 8px;font-size:19px}
+.no{position:absolute;left:0;top:0;background:var(--blue);color:#fff;padding:2px 8px;font-size:19px;z-index:1}
+.stamp{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:#111;color:#fff;text-align:center;padding:6px 0;font-size:28px;letter-spacing:.3em;z-index:1}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:none;width:58px;height:58px;padding:0;border:2px solid transparent;background:var(--l);cursor:pointer;position:relative;overflow:hidden}
+.thumbs button[aria-current=true]{border-color:var(--blue)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.nav2{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--blue);display:none;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgb(0 0 0/.2)}
+.prev{left:10px}.next{right:10px}
+h1.w{font-size:clamp(28px,7.4vw,48px);color:var(--blue)}
+.price{display:flex;align-items:baseline;gap:14px;margin-top:14px}
+.price b{font-weight:400;font-size:40px;color:var(--blue)}
+.st{font-size:22px;animation:fl 1.2s steps(1) infinite}
+@keyframes fl{0%{color:#111}50%{color:var(--red)}}
+.spec{margin:18px 0 0;padding:14px 0;border-block:2px solid var(--blue);white-space:pre;line-height:1.4;font-size:20px}
+.buy{display:flex;align-items:center;justify-content:space-between;height:60px;margin-top:18px;padding:0 20px;background:var(--blue);color:#fff;text-decoration:none;font:900 18px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.02em}
+.sold .buy{background:#111}
+.hint{margin:10px 0 0;color:#555;font-size:18px}
+.more{border-top:2px solid var(--blue);padding-top:24px;padding-bottom:40px}
+.more h2{font-size:28px;color:var(--blue)}
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;margin-top:16px}
+.mg a{text-decoration:none}
+.mg .ph{position:relative;aspect-ratio:1/1;background:var(--l);overflow:hidden}
+.mg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mg .r{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:19px;line-height:1.15}
+.mg .r b{font-weight:400;color:var(--blue);flex:none}
+footer{background:var(--blue);color:#fff;padding-block:32px calc(36px + env(safe-area-inset-bottom,0px))}
+footer .w{font-size:48px}
+.fl{display:flex;gap:20px;font-size:21px;margin-top:16px}
+small{display:block;font-size:18px;opacity:.85;margin-top:16px}
+a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:2px}
+@media(min-width:760px){.wrap{grid-template-columns:1.1fr 1fr;align-items:start;gap:40px;padding-top:28px}.info{position:sticky;top:20px}.nav2{display:grid}.mg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.st{animation:none;color:var(--red)}}
+</style>
+</head>
+<body>
+<section class="top"><div class="in">
+<nav><a class="logo" href="index.html">BORO STUDIO</a><div><a href="shop.html">Shop</a><a href="index.html#about">About</a></div></nav>
+<p class="crumb"><a href="shop.html">&gt; shop</a> / <span id="crumb">item</span></p>
+</div></section>
+
+<main id="main">
+<div class="in wrap">
+<div class="gal">
+<div class="frame" id="frame">
+<div class="slides" id="slides" tabindex="0" aria-label="Photos"></div>
+<span class="no" id="no"></span>
+<span class="cnt" id="cnt" aria-live="polite"></span>
+<button class="nav2 prev" id="prev" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5"/></svg></button>
+<button class="nav2 next" id="next" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
+</div>
+<div class="thumbs" id="thumbs" aria-label="Choose photo"></div>
+</div>
+<div class="info">
+<h1 class="w" id="name"></h1>
+<div class="price"><b id="price"></b><span class="st" id="st"></span></div>
+<p class="spec" id="spec"></p>
+<a class="buy" id="buy" href="#" rel="noopener"><span id="buyT">BUY ON MERCARI</span><span aria-hidden="true">→</span></a>
+<p class="hint">Size, measurements and more details are on the Mercari listing.</p>
+</div>
+</div>
+<section class="in more"><h2 class="w">MORE PIECES</h2><div class="mg" id="more"></div></section>
+</main>
+
+<footer><div class="in">
+<div class="w">BORO<br>STUDIO</div>
+<div class="fl"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="#">Top</a></div>
+<small>All purchases are handled on Mercari.</small>
+</div></footer>
+
+<script>
+{
+/* ---- Sheet sync ----
+   SHEET_CSV: the "サイト用" tab's Publish-to-web CSV URL. Empty = use SNAPSHOT below. */
+const SHEET_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vSq30izjDXTFg-raBz4KYJRsPG0IxYuby6hltMIF9mczw3e7-ZSZV-aa6GxRUh-ENRYxF2HVwAPRqiI/pub?gid=447026086&single=true&output=csv";
+const SNAPSHOT=`id,price,sold,listed,sold_date,name
+m90881105739,6500,TRUE,2026-07-01,2026-07-16,adidas Boro Sweat / Light Blue
+m30186088286,3500,TRUE,2026-06-16,2026-08-23,Tommy Hilfiger Boro Sweat
+m27546267640,4000,FALSE,2026-06-16,,
+m33108322865,6000,TRUE,2026-07-01,2026-07-13,NIKE Boro Sweat / White
+m49409008196,5000,TRUE,2026-07-01,2026-07-14,Tasmanian Devil Boro Long Tee
+m85212358936,7100,TRUE,2026-07-16,2026-08-24,Champion Boro Sweat / White
+m22765666081,4000,TRUE,2026-06-01,2026-08-24,
+m48976179113,6500,TRUE,2026-08-28,2026-08-30,Champion Boro Sweat / White
+m94995312692,3900,TRUE,2026-08-28,2026-10-23,Champion Boro Sweat / Blue
+m77191555253,8500,TRUE,2026-08-30,2026-09-06,adidas Boro Sweat / White
+m66965622943,5500,TRUE,2026-08-30,2026-09-06,adidas Boro Sweat / Black
+m10325834963,3700,TRUE,2026-09-02,2026-09-14,Champion Boro Sweat / White
+m16564861194,10300,TRUE,2026-09-04,2026-09-14,Champion Boro Sweat / Navy
+m80166352763,5800,TRUE,2026-09-07,2026-09-14,Champion Boro Sweat / White
+m69629693721,4900,TRUE,2026-09-09,2026-09-11,adidas Boro Long Tee / Black
+m67195819232,6200,TRUE,2026-09-16,2026-11-02,90s adidas Boro Sweat / Black
+m77075974898,8100,TRUE,2026-09-15,2026-10-05,00s Champion Boro Sweat / Navy
+m38923635807,5600,TRUE,2026-09-18,2026-10-18,00s Champion Boro Sweat / Gray
+m27188793981,7100,TRUE,2026-09-18,2026-10-05,Champion Boro Sweat / Black
+m10688996250,4500,TRUE,2026-09-20,2026-11-27,adidas Boro Sweat / Black
+m64125790281,4500,TRUE,2026-10-08,2026-10-31,
+m73587809022,4200,TRUE,2026-10-08,2026-11-09,Y2K Champion Boro Long Tee
+m75183485490,5100,TRUE,2026-10-08,2026-10-31,
+m74225853423,7100,TRUE,2026-10-19,2026-10-19,adidas Boro Sweat / Black
+m46008658025,7100,TRUE,2026-10-19,2026-11-25,90s Champion Boro Sweat / Navy
+m38517555325,6900,TRUE,2026-10-19,2026-11-02,00s Champion Boro Sweat / Blue
+m50722733470,7000,TRUE,2026-10-19,2026-11-05,Champion Boro Sweat / Navy
+m41610114572,3500,TRUE,2026-10-19,2026-12-15,Champion Boro Sweat / Blue
+m48224971673,7900,TRUE,2026-11-17,2026-11-18,adidas Boro Sweat / Navy
+m56659733395,8400,TRUE,2026-11-08,2026-11-10,adidas Boro Sweat / Black
+m98941015822,7100,TRUE,2026-11-12,2026-11-12,adidas Boro Sweat / Black
+m72325714692,5000,TRUE,2026-11-11,2026-11-22,adidas Boro Sweat / Black
+m74872018046,3560,TRUE,2026-11-11,2026-12-14,
+m79742306688,11500,TRUE,2026-11-11,2026-11-13,adidas Boro Setup / Black
+m39570741952,5800,TRUE,2026-11-11,2026-11-18,adidas Boro Sweat / Gray
+m89481492056,8100,TRUE,2026-11-29,2026-11-30,adidas Boro Sweat / Black
+m17195117219,6100,TRUE,2026-11-11,2026-11-19,adidas Boro Hoodie / Black
+m44950006124,3500,FALSE,2026-11-11,,Champion Boro Sweat / Blue
+m23182463281,5800,TRUE,2026-11-11,2026-11-18,adidas Cropped Boro Sweat / White
+m62682903551,3000,FALSE,2026-11-18,,Champion Cropped Boro Sweat / Gray
+m94669556335,6800,TRUE,2026-11-15,2026-11-18,adidas Boro Sweat / Black
+m78294053254,5800,TRUE,2026-11-17,2026-12-20,Champion Boro Sweat / Black
+m90280439148,6600,TRUE,2026-12-01,2026-12-14,
+m82442499540,3800,TRUE,2026-11-18,2026-12-20,NIKE Boro Sweat / Black
+m42950299539,8100,TRUE,2026-12-01,2026-12-15,adidas Boro Sweat / Black
+m99711052080,8400,FALSE,2026-11-30,,adidas Boro Sweat / Black
+m94974032109,5500,FALSE,2026-11-18,,NIKE Boro Sweat / Blue
+m99393640262,7500,FALSE,2026-11-29,,00s adidas Boro Hoodie / Black
+m76498161214,5900,FALSE,2026-12-01,,adidas Boro Sweat / Navy
+m35014767178,6400,TRUE,2026-11-29,2026-12-20,adidas Boro Sweat / Gray
+m41900536224,5100,TRUE,2026-12-01,2026-12-07,
+m79011571009,3300,FALSE,2026-12-01,,adidas Boro Hoodie / Green
+m67048895117,4900,FALSE,2026-11-30,,adidas Boro Sweat / Black
+m92327333609,8600,TRUE,2026-11-30,2026-12-07,
+m14136344968,6000,TRUE,2026-11-30,2026-12-20,00s adidas Boro Sweat / Navy
+m41170072429,7500,TRUE,2026-12-01,2026-12-01,adidas Boro Hoodie / Black
+m88851072522,6300,TRUE,2026-12-02,2026-12-15,90s adidas Boro Sweat / Red`;
+const parseCSV=t=>{const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=c}
+ if(f!==""||row.length){row.push(f);rows.push(row)}return rows};
+const toItems=csv=>{const [h,...r]=parseCSV(csv.trim());const k=n=>h.indexOf(n);
+ const all=r.filter(x=>/^m\d+$/.test((x[k("id")]||"").trim())).map(x=>{const sold=String(x[k("sold")]).toUpperCase()==="TRUE",sd=(x[k("sold_date")]||"").trim();
+  return{id:x[k("id")].trim(),price:+String(x[k("price")]).replace(/[^\d]/g,"")||0,listed:(x[k("listed")]||"").trim(),soldDate:sd,sold,stock:!sold&&!sd,name:(x[k("name")]||"").trim()}})
+ .sort((a,b)=>a.listed.localeCompare(b.listed)).map((x,i)=>({...x,no:String(i+1).padStart(3,"0")}));
+ return all.filter(x=>x.sold||x.stock)};
+const loadItems=async()=>{if(SHEET_CSV){try{const r=await fetch(SHEET_CSV,{cache:"no-store"});if(r.ok){const it=toItems(await r.text());if(it.length)return it}}catch(e){}}return null};
+const SNAP_ITEMS=toItems(SNAPSHOT);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IMG=id=>`https://static.mercdn.net/item/detail/orig/photos/${id}_1.jpg`;
+const IMGN=(id,n)=>`https://static.mercdn.net/item/detail/orig/photos/${id}_${n}.jpg`;
+const MAXP=20,yen=p=>"¥"+p.toLocaleString("ja-JP");
+const want=new URLSearchParams(location.search).get("id");
+const fmt=d=>d?d.replace(/-/g,"."):"--";
+const slides=document.getElementById("slides"),thumbs=document.getElementById("thumbs"),cnt=document.getElementById("cnt");
+let shownId=null;
+const render=items=>{
+ const x=items.find(i=>i.id===want)||items.filter(i=>i.stock).sort((a,b)=>b.listed.localeCompare(a.listed))[0];
+ if(!x)return;
+ const title=x.name||("N°"+x.no);
+ document.title=title+" | BORO STUDIO";
+ document.getElementById("crumb").textContent="N°"+x.no;
+ document.getElementById("main").classList.toggle("sold",x.sold);
+ document.getElementById("name").textContent=title;
+ document.getElementById("no").textContent="N°"+x.no;
+ document.getElementById("price").textContent=yen(x.price);
+ document.getElementById("st").textContent=x.sold?"SOLD OUT":"IN STOCK";
+ document.getElementById("spec").textContent=`> no       N°${x.no}\n> listed   ${fmt(x.listed)}\n> status   ${x.sold?"sold "+fmt(x.soldDate):"in stock"}\n> made     cut by hand, 1/1`;
+ const buy=document.getElementById("buy");buy.href="https://jp.mercari.com/item/"+x.id;
+ document.getElementById("buyT").textContent=x.sold?"SOLD OUT · SEE ON MERCARI":"BUY ON MERCARI";
+ if(shownId!==x.id){shownId=x.id;
+  slides.innerHTML="";thumbs.innerHTML="";
+  for(let n=1;n<=MAXP;n++){
+   const s=document.createElement("div");s.className="slide";s.dataset.n=n;
+   const im=new Image();im.alt=`${title}, photo ${n}`;im.decoding="async";im.src=IMGN(x.id,n);
+   const t=document.createElement("button");t.type="button";t.setAttribute("aria-label","Photo "+n);
+   const ti=new Image();ti.alt="";ti.src=IMGN(x.id,n);t.appendChild(ti);
+   im.onerror=()=>{s.remove();t.remove();count()};ti.onerror=()=>{};
+   t.addEventListener("click",()=>slides.scrollTo({left:s.offsetLeft,behavior:"smooth"}));
+   s.appendChild(im);slides.appendChild(s);thumbs.appendChild(t);
+  }
+  if(x.sold){const st=document.createElement("span");st.className="stamp";st.textContent="SOLD";document.getElementById("frame").appendChild(st)}
+  count();
+ }
+ const more=items.filter(i=>i.stock&&i.id!==x.id).sort((a,b)=>b.listed.localeCompare(a.listed)).slice(0,4);
+ const esc2=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ document.getElementById("more").innerHTML=more.map(m=>`<a href="item.html?id=${m.id}"><div class="ph"><img src="${IMG(m.id)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="r"><span>${m.name?esc2(m.name):"N°"+m.no}</span><b>${yen(m.price)}</b></div></a>`).join("");
+};
+const cur=()=>Math.round(slides.scrollLeft/(slides.clientWidth||1));
+const count=()=>{const k=slides.children.length;const i=Math.min(cur(),k-1);cnt.textContent=k?`${String(i+1).padStart(2,"0")} / ${String(k).padStart(2,"0")}`:"";
+ [...thumbs.children].forEach((t,j)=>t.setAttribute("aria-current",j===i))};
+slides.addEventListener("scroll",()=>requestAnimationFrame(count),{passive:true});
+const go=d=>slides.scrollBy({left:d*slides.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+document.getElementById("prev").addEventListener("click",()=>go(-1));
+document.getElementById("next").addEventListener("click",()=>go(1));
+slides.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}});
+render(SNAP_ITEMS);
+loadItems().then(it=>{if(it)render(it)});
+}
+</script>
+</body>
+</html>

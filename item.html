@@ -171,7 +171,7 @@ const parseCSV=t=>{const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;
  if(f!==""||row.length){row.push(f);rows.push(row)}return rows};
 const toItems=csv=>{const [h,...r]=parseCSV(csv.trim());const k=n=>h.indexOf(n);
  const all=r.filter(x=>/^m\d+$/.test((x[k("id")]||"").trim())).map(x=>{const sold=String(x[k("sold")]).toUpperCase()==="TRUE",sd=(x[k("sold_date")]||"").trim();
-  return{id:x[k("id")].trim(),price:+String(x[k("price")]).replace(/[^\d]/g,"")||0,listed:(x[k("listed")]||"").trim(),soldDate:sd,sold,stock:!sold&&!sd,name:(x[k("name")]||"").trim()}})
+  return{id:x[k("id")].trim(),price:+String(x[k("price")]).replace(/[^\d]/g,"")||0,listed:(x[k("listed")]||"").trim(),soldDate:sd,sold,stock:!sold&&!sd,name:(x[k("name")]||"").trim(),size:(x[k("size")]||"").trim()}})
  .sort((a,b)=>a.listed.localeCompare(b.listed)).map((x,i)=>({...x,no:String(i+1).padStart(3,"0")}));
  return all.filter(x=>x.sold||x.stock)};
 const loadItems=async()=>{if(SHEET_CSV){try{const r=await fetch(SHEET_CSV,{cache:"no-store"});if(r.ok){const it=toItems(await r.text());if(it.length)return it}}catch(e){}}return null};
@@ -195,7 +195,9 @@ const render=items=>{
  document.getElementById("no").textContent="N°"+x.no;
  document.getElementById("price").textContent=yen(x.price);
  document.getElementById("st").textContent=x.sold?"SOLD OUT":"IN STOCK";
- document.getElementById("spec").textContent=`> no       N°${x.no}\n> listed   ${fmt(x.listed)}\n> status   ${x.sold?"sold "+fmt(x.soldDate):"in stock"}\n> made     cut by hand, 1/1`;
+ {const nm=x.name||"",col=(nm.split(" / ")[1]||"").trim(),base=nm.split(" / ")[0].replace(/^(\d0s|Y2K)\s+/i,""),bm=base.match(/^(.+?)\s+(Cropped|Boro)\b/),BR=["adidas","Champion","NIKE","Tommy Hilfiger","Reebok","PUMA","FILA","Ralph Lauren","GAP","Russell","Hanes","Lee"],br=bm&&BR.some(b=>b.toLowerCase()===bm[1].toLowerCase())?bm[1]:"";
+ const L=[["size",x.size||"see Mercari"],["brand",br],["color",col],["listed",fmt(x.listed)]].filter(r=>r[1]);
+ document.getElementById("spec").textContent=L.map(([a,b])=>`> ${a.padEnd(9)}${b}`).join("\n");}
  const buy=document.getElementById("buy");buy.href="https://jp.mercari.com/item/"+x.id;
  document.getElementById("buyT").textContent=x.sold?"SOLD OUT · SEE ON MERCARI":"BUY ON MERCARI";
  if(shownId!==x.id){shownId=x.id;

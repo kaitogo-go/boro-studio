@@ -65,6 +65,7 @@ small{display:block;font-size:18px;opacity:.85;margin-top:16px}
 a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:2px}
 @media(min-width:760px){.wrap{grid-template-columns:1.1fr 1fr;align-items:start;gap:40px;padding-top:28px}.info{position:sticky;top:20px}.nav2{display:grid}.mg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.st{animation:none;color:var(--red)}}
+#name{min-height:1.84em}
 </style>
 </head>
 <body>
@@ -190,6 +191,11 @@ const want=new URLSearchParams(location.search).get("id");
 const fmt=d=>d?d.replace(/-/g,"."):"--";
 const slides=document.getElementById("slides"),thumbs=document.getElementById("thumbs"),cnt=document.getElementById("cnt");
 let shownId=null;
+const nameEl=document.getElementById("name"),scr={title:"",done:false,seen:false};
+const CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*";
+const scramble=()=>{if(scr.done||!scr.title||matchMedia("(prefers-reduced-motion: reduce)").matches)return;scr.done=true;const t=scr.title.toUpperCase();let f=0;
+ const iv=setInterval(()=>{f++;nameEl.textContent=t.split("").map((c,j)=>/[\s\/.]/.test(c)||f>4+j*.9?c:CH[Math.random()*CH.length|0]).join("");if(f>6+t.length)clearInterval(iv),nameEl.textContent=scr.title},40)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scr.seen=true;scramble()}}),{threshold:.6,rootMargin:"0px 0px -22% 0px"});
 const render=items=>{
  const x=items.find(i=>i.id===want)||items.filter(i=>i.stock).sort((a,b)=>b.listed.localeCompare(a.listed))[0];
  if(!x)return;
@@ -197,7 +203,7 @@ const render=items=>{
  document.title=title+" | BORO STUDIO";
  document.getElementById("crumb").textContent="N°"+x.no;
  document.getElementById("main").classList.toggle("sold",x.sold);
- document.getElementById("name").textContent=title;
+ nameEl.textContent=title;nameEl.setAttribute("aria-label",title);scr.title=title;scr.done=false;if(scr.seen)scramble();else requestAnimationFrame(()=>requestAnimationFrame(()=>io.observe(nameEl)));
  document.getElementById("no").textContent="N°"+x.no;
  document.getElementById("price").textContent=yen(x.price);
  document.getElementById("st").textContent=x.sold?"SOLD OUT":"IN STOCK";

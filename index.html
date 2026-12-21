@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BORO STUDIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#1c3fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#111;font:20px/1.25 VT323,ui-monospace,Menlo,monospace;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1100px;margin:0 auto;padding-left:max(16px,5vw,env(safe-area-inset-left,0px));padding-right:max(16px,5vw,env(safe-area-inset-right,0px))}
+.w,.logo,.checks strong{font-family:Archivo,Arial,sans-serif}
+.w{font-weight:900;font-stretch:125%;letter-spacing:-.03em;line-height:.92;margin:0}
+.top{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:28px;min-height:100vh;min-height:100svh;display:flex}
+.top>.in{flex:1;width:100%;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:16px;font-weight:800;font-stretch:125%;text-decoration:none}
+nav div{display:flex}
+nav div a{height:44px;display:inline-flex;align-items:center;padding:0 12px;font-size:20px;text-decoration:none}
+h1.w{font-size:clamp(58px,21vw,150px);margin-top:auto;padding-top:32px}
+.lede{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:28px}
+.lede p{margin:0;font-size:21px;max-width:260px}
+.term{white-space:pre;min-height:4em;line-height:1.3}
+.blink{animation:fl 1.2s steps(1) infinite}
+@keyframes fl{0%{color:#fff}50%{color:#ff2b2b}}
+.cur{display:inline-block;width:.55em;height:1em;background:#fff;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cur,.blink{animation:none}.blink{color:#ff2b2b}}
+.circle{flex:none;width:72px;height:72px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center}
+.photo{height:min(118vw,640px);background:#d9e0ff;color:var(--blue);display:grid;place-items:center;font-size:20px}
+.drops{padding-block:32px 36px}
+.head{display:flex;align-items:baseline;justify-content:space-between;color:var(--blue)}
+.head h2{font-size:28px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:20px;padding-bottom:4px;scroll-padding-left:max(16px,5vw);scrollbar-width:none}
+.rail::before,.rail::after{content:"";flex:none;width:calc(max(16px,5vw) - 12px)}
+.rail::-webkit-scrollbar{display:none}
+.item{flex:none;width:min(62vw,260px);scroll-snap-align:start;text-decoration:none}
+.item .ph{aspect-ratio:4/5;background:#eef1ff;color:var(--blue);display:grid;place-items:center;font-size:19px}
+.item .meta{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:20px}
+.item .meta b{color:var(--blue);font-weight:400;flex:none}
+.arrows{display:flex;gap:8px;margin-top:18px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);display:grid;place-items:center;cursor:pointer}
+.arrows button+button{background:var(--blue);color:#fff}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.checks div{aspect-ratio:1/1;padding:24px 16px;display:flex;flex-direction:column;justify-content:space-between;font-size:19px}
+.checks div{container-type:inline-size}
+.checks strong{font-size:clamp(26px,8vw,56px);font-weight:900;font-stretch:125%;line-height:1}
+.b{background:var(--blue);color:#fff}.l{background:#fff;color:var(--blue);border-block:2px solid var(--blue)}
+footer{padding-block:36px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px;color:var(--blue)}
+footer .w{font-size:48px}
+.fl{display:flex;gap:20px;font-size:21px}
+small{font-size:18px;color:#333}
+.note{font-size:18px;color:#333;padding-top:14px}
+a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:3px}
+.checks strong.sm{font-size:clamp(22px,6.4vw,44px)}
+@media(min-width:760px){.checks strong{font-size:clamp(26px,22cqi,72px)}.checks strong.sm{font-size:clamp(22px,14cqi,64px)}.checks{grid-template-columns:repeat(4,minmax(0,1fr))}.l{border-block:0}}
+</style>
+
+<section class="top"><div class="in">
+<nav><a class="logo" href="#">BORO STUDIO</a><div><a href="shop.html">Shop</a><a href="#about">About</a></div></nav>
+<h1 class="w">WORN<br>IN.<br>TORN<br>UP.</h1>
+<div class="lede"><p class="term" id="term" aria-label="News: 12 pieces in stock, 2 new in December, last sold December 15."></p>
+<a class="circle" href="#drop" aria-label="Shop the drop"><svg width="26" height="26" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg></a></div>
+</div></section>
+
+<div class="photo">Hero photo, full width</div>
+
+<section class="drops" id="drop">
+<div class="in head"><h2 class="w">DROP 12</h2><a href="shop.html">All items</a></div>
+<div class="rail" id="rail"></div>
+<div class="in">
+<div class="arrows"><button id="prev" aria-label="Previous items"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5"/></svg></button><button id="next" aria-label="Next items"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div>
+<p class="note">Photos are placeholders. Stock and prices come from the sheet. Each item opens its Mercari listing.</p>
+</div>
+</section>
+
+<section class="checks" id="about">
+<div class="b"><strong id="soldN">40+</strong>Pieces sold and worn by new owners</div>
+<div class="l"><strong>1/1</strong>Every hole is different. Never remade.</div>
+<div class="l"><strong class="sm">SCISSORS<br>ONLY</strong>No machines. Just scissors and hands.</div>
+<div class="b"><strong>90s<br>BODY</strong>Champion, adidas, NIKE, Carhartt.</div>
+</section>
+
+<footer class="in">
+<div class="w">BORO<br>STUDIO</div>
+<div class="fl"><a href="shop.html">Shop</a><a href="#about">About</a><a href="#">Top</a></div>
+<small>All purchases are handled on Mercari.</small>
+</footer>
+
+<script>
+{
+/* ---- Sheet sync ----
+   SHEET_CSV: the "サイト用" tab's Publish-to-web CSV URL. Empty = use SNAPSHOT below. */
+const SHEET_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vSq30izjDXTFg-raBz4KYJRsPG0IxYuby6hltMIF9mczw3e7-ZSZV-aa6GxRUh-ENRYxF2HVwAPRqiI/pub?gid=447026086&single=true&output=csv";
+const SNAPSHOT=`id,price,sold,listed,sold_date
+m90881105739,6500,TRUE,2026-07-01,2026-07-16
+m30186088286,3500,TRUE,2026-06-16,2026-08-23
+m27546267640,4000,FALSE,2026-06-16,
+m33108322865,6000,TRUE,2026-07-01,2026-07-13
+m49409008196,5000,TRUE,2026-07-01,2026-07-14
+m85212358936,7100,TRUE,2026-07-16,2026-08-24
+m22765666081,4000,TRUE,2026-06-01,2026-08-24
+m48976179113,6500,TRUE,2026-08-28,2026-08-30
+m94995312692,3900,TRUE,2026-08-28,2026-10-23
+m77191555253,8500,TRUE,2026-08-30,2026-09-06
+m66965622943,5500,TRUE,2026-08-30,2026-09-06
+m10325834963,3700,TRUE,2026-09-02,2026-09-14
+m16564861194,10300,TRUE,2026-09-04,2026-09-14
+m80166352763,5800,TRUE,2026-09-07,2026-09-14
+m69629693721,4900,TRUE,2026-09-09,2026-09-11
+m67195819232,6200,TRUE,2026-09-16,2026-11-02
+m77075974898,8100,TRUE,2026-09-15,2026-10-05
+m38923635807,5600,TRUE,2026-09-18,2026-10-18
+m27188793981,7100,TRUE,2026-09-18,2026-10-05
+m10688996250,4500,TRUE,2026-09-20,2026-11-27
+m64125790281,4500,TRUE,2026-10-08,2026-10-31
+m73587809022,4200,TRUE,2026-10-08,2026-11-09
+m75183485490,5100,TRUE,2026-10-08,2026-10-31
+m74225853423,7100,TRUE,2026-10-19,2026-10-19
+m46008658025,7100,TRUE,2026-10-19,2026-11-25
+m38517555325,6900,TRUE,2026-10-19,2026-11-02
+m50722733470,7000,TRUE,2026-10-19,2026-11-05
+m41610114572,3500,TRUE,2026-10-19,2026-12-15
+m48224971673,7900,TRUE,2026-11-17,2026-11-18
+m56659733395,8400,TRUE,2026-11-08,2026-11-10
+m98941015822,7100,TRUE,2026-11-12,2026-11-12
+m72325714692,5000,TRUE,2026-11-11,2026-11-22
+m74872018046,3560,TRUE,2026-11-11,2026-12-14
+m79742306688,11500,TRUE,2026-11-11,2026-11-13
+m39570741952,5800,TRUE,2026-11-11,2026-11-18
+m89481492056,8100,TRUE,2026-11-29,2026-11-30
+m17195117219,6100,TRUE,2026-11-11,2026-11-19
+m44950006124,3500,FALSE,2026-11-11,
+m23182463281,5800,TRUE,2026-11-11,2026-11-18
+m62682903551,3000,FALSE,2026-11-18,
+m94669556335,6800,TRUE,2026-11-15,2026-11-18
+m78294053254,5800,TRUE,2026-11-17,2026-12-20
+m90280439148,6600,TRUE,2026-12-01,2026-12-14
+m82442499540,3800,TRUE,2026-11-18,2026-12-20
+m42950299539,8100,TRUE,2026-12-01,2026-12-15
+m99711052080,8400,FALSE,2026-11-30,
+m94974032109,5500,FALSE,2026-11-18,
+m99393640262,7500,FALSE,2026-11-29,
+m76498161214,5900,FALSE,2026-12-01,
+m35014767178,6400,TRUE,2026-11-29,2026-12-20
+m41900536224,5100,TRUE,2026-12-01,2026-12-07
+m79011571009,3300,FALSE,2026-12-01,
+m67048895117,4900,FALSE,2026-11-30,
+m92327333609,8600,TRUE,2026-11-30,2026-12-07
+m14136344968,6000,TRUE,2026-11-30,2026-12-20
+m41170072429,7500,TRUE,2026-12-01,2026-12-01
+m88851072522,6300,TRUE,2026-12-02,2026-12-15`;
+const parseCSV=t=>{const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=c}
+ if(f!==""||row.length){row.push(f);rows.push(row)}return rows};
+const toItems=csv=>{const [h,...r]=parseCSV(csv.trim());const k=n=>h.indexOf(n);
+ const all=r.filter(x=>/^m\d+$/.test((x[k("id")]||"").trim())).map(x=>{const sold=String(x[k("sold")]).toUpperCase()==="TRUE",sd=(x[k("sold_date")]||"").trim();
+  return{id:x[k("id")].trim(),price:+String(x[k("price")]).replace(/[^\d]/g,"")||0,listed:(x[k("listed")]||"").trim(),soldDate:sd,sold,stock:!sold&&!sd}})
+ .sort((a,b)=>a.listed.localeCompare(b.listed)).map((x,i)=>({...x,no:String(i+1).padStart(3,"0")}));
+ return all.filter(x=>x.sold||x.stock)};
+const loadItems=async()=>{if(SHEET_CSV){try{const r=await fetch(SHEET_CSV,{cache:"no-store"});if(r.ok){const it=toItems(await r.text());if(it.length)return it}}catch(e){}}return null};
+const SNAP_ITEMS=toItems(SNAPSHOT);
+const MON=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+let NEWS;const setNews=items=>{const now=new Date(),ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+ const last=items.filter(x=>x.sold&&x.soldDate).map(x=>x.soldDate).sort().pop()||"";
+ NEWS={stock:items.filter(x=>x.stock).length,newCount:items.filter(x=>x.listed.startsWith(ym)).length,newLabel:MON[now.getMonth()],lastSold:last?+last.slice(5,7)+"."+last.slice(8,10):"--"};
+ const sc=items.filter(x=>x.sold).length;document.getElementById("soldN").textContent=sc>=10?Math.floor(sc/10)*10+"+":sc;
+ document.getElementById("term").setAttribute("aria-label",`${NEWS.stock} pieces in stock, ${NEWS.newCount} new this month, last sold ${NEWS.lastSold}.`)};
+setNews(SNAP_ITEMS);
+const lineSet=()=>[["> in stock    ",NEWS.stock+" pcs",""],[`> new in ${NEWS.newLabel}   `,"+"+NEWS.newCount,""],["> last sold   ",NEWS.lastSold,""]];
+let lines=lineSet();const term=document.getElementById("term");
+const cur=document.createElement("span");cur.className="cur";
+const rows=lines.map(()=>{const d=document.createElement("div");term.appendChild(d);return d});
+const done=(d,l)=>{d.innerHTML=`${l[0]}<span class="blink">${l[1]}</span>${l[2]}`;d.querySelector(".blink").style.animationDelay=-(performance.now()%1200)+"ms"};
+let li=0,ci=0;
+const type=()=>{if(li>=lines.length){rows[li-1].appendChild(cur);setTimeout(()=>{rows.forEach(r=>r.textContent="");lines=lineSet();li=ci=0;type()},6000);return}
+const L=lines[li].join(""),d=rows[li];if(ci<=L.length){d.textContent=L.slice(0,ci);d.appendChild(cur);ci++;setTimeout(type,55)}else{done(d,lines[li]);li++;ci=0;setTimeout(type,420)}};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){rows.forEach((d,i)=>done(d,lines[i]));rows[2].appendChild(cur)}else type();
+const rail=document.getElementById("rail");
+const drawRail=items=>{const l=items.filter(x=>x.stock).sort((a,b)=>b.listed.localeCompare(a.listed)||b.no.localeCompare(a.no)).slice(0,8);
+ rail.innerHTML=l.map(x=>`<a class="item" href="https://jp.mercari.com/item/${x.id}" rel="noopener"><div class="ph">Item photo</div><div class="meta"><span>N°${x.no}</span><b>¥${x.price.toLocaleString("ja-JP")}</b></div></a>`).join("")};
+drawRail(SNAP_ITEMS);
+loadItems().then(it=>{if(it){setNews(it);drawRail(it)}});
+const step=d=>{const c=rail.querySelector(".item");rail.scrollBy({left:d*((c?.offsetWidth||240)+12),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+document.getElementById("prev").addEventListener("click",()=>step(-1));
+document.getElementById("next").addEventListener("click",()=>step(1));
+rail.tabIndex=0;rail.setAttribute("aria-label","Items");
+rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+}
+</script>

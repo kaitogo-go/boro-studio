@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shop | BORO STUDIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#1c3fff;--l:#eef1ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#111;font:20px/1.25 VT323,ui-monospace,Menlo,monospace;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.in{max-width:1100px;margin:0 auto;padding-left:max(16px,5vw,env(safe-area-inset-left,0px));padding-right:max(16px,5vw,env(safe-area-inset-right,0px))}
+.w,.logo{font-family:Archivo,Arial,sans-serif}
+.w{font-weight:900;font-stretch:125%;letter-spacing:-.03em;line-height:.92;margin:0}
+.top{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:16px}
+nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:16px;font-weight:800;font-stretch:125%;text-decoration:none}
+nav div{display:flex}
+nav div a{height:44px;display:inline-flex;align-items:center;padding:0 12px;font-size:20px;text-decoration:none}
+nav div a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+h1.w{font-size:clamp(44px,14vw,110px);margin-top:24px}
+.term{margin:8px 0 0;font-size:20px;min-height:1.3em;white-space:pre}
+.cur{display:inline-block;width:.55em;height:1em;background:#fff;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.bar{position:sticky;top:0;z-index:4;background:#fff;border-bottom:2px solid var(--blue);padding-block:10px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--blue)}
+.tabs button{height:44px;border:0;background:#fff;color:var(--blue);cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs button+button{border-left:2px solid var(--blue)}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.tabs i{font-style:normal;opacity:.75}
+.sort{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--blue);font-size:19px;overflow-x:auto;scrollbar-width:none}
+.sort span{flex:none;color:#555}
+.sort button{flex:none;height:36px;padding:0 10px;border:0;background:none;color:var(--blue);cursor:pointer;font-size:19px}
+.sort button[aria-pressed=true]{background:var(--l)}
+.sort button[aria-pressed=true]::before{content:"> "}
+.count{margin:18px 0 0;color:#555;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin-top:12px;padding-bottom:40px}
+.card{text-decoration:none;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:4/5;background:var(--l);color:var(--blue);display:grid;place-items:center;font-size:18px;overflow:hidden}
+.no{position:absolute;left:0;top:0;background:var(--blue);color:#fff;padding:2px 8px;font-size:18px}
+.sold .ph{background:#f2f2f2;color:#888}
+.stamp{position:absolute;inset:auto 0 0 0;background:#111;color:#fff;text-align:center;padding:4px 0;font-size:20px;letter-spacing:.2em}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px}
+.row b{font-weight:400;color:var(--blue);font-size:22px}
+.sold .row b{color:#888}
+.go{font-size:18px;color:#555;margin-top:2px}
+.empty{grid-column:1/-1;padding:40px 0;color:#555}
+.note{font-size:18px;color:#333;margin:0 0 32px}
+footer{background:var(--blue);color:#fff;padding-block:32px calc(36px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
+footer .w{font-size:48px}
+.fl{display:flex;gap:20px;font-size:21px}
+small{font-size:18px;opacity:.85}
+a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:2px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 16px}}
+@media(prefers-reduced-motion:reduce){.cur{animation:none}}
+</style>
+
+<section class="top"><div class="in">
+<nav><a class="logo" href="index.html">BORO STUDIO</a><div><a href="#" aria-current="page">Shop</a><a href="#about">About</a></div></nav>
+<h1 class="w">SHOP</h1>
+<p class="term" id="term" aria-hidden="true"></p>
+</div></section>
+
+<div class="bar"><div class="in">
+<div class="tabs" role="group" aria-label="Filter">
+<button data-f="stock" aria-pressed="true">IN STOCK <i id="c-stock"></i></button>
+<button data-f="sold" aria-pressed="false">SOLD <i id="c-sold"></i></button>
+<button data-f="all" aria-pressed="false">ALL <i id="c-all"></i></button>
+</div>
+<div class="sort" role="group" aria-label="Sort"><span>sort:</span>
+<button data-s="new" aria-pressed="true">NEW</button>
+<button data-s="low" aria-pressed="false">PRICE ↑</button>
+<button data-s="high" aria-pressed="false">PRICE ↓</button>
+</div>
+</div></div>
+
+<main class="in">
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+<p class="note">Photos are placeholders. Stock and prices come from the sheet. Each piece opens its Mercari listing.</p>
+</main>
+
+<footer id="about"><div class="in" style="display:flex;flex-direction:column;gap:16px">
+<div class="w">BORO<br>STUDIO</div>
+<div class="fl"><a href="index.html">Home</a><a href="#">Shop</a><a href="#">Top</a></div>
+<small>All purchases are handled on Mercari.</small>
+</div></footer>
+
+<script>
+{
+/* ---- Sheet sync ----
+   SHEET_CSV: the "サイト用" tab's Publish-to-web CSV URL. Empty = use SNAPSHOT below. */
+const SHEET_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vSq30izjDXTFg-raBz4KYJRsPG0IxYuby6hltMIF9mczw3e7-ZSZV-aa6GxRUh-ENRYxF2HVwAPRqiI/pub?gid=447026086&single=true&output=csv";
+const SNAPSHOT=`id,price,sold,listed,sold_date
+m90881105739,6500,TRUE,2026-07-01,2026-07-16
+m30186088286,3500,TRUE,2026-06-16,2026-08-23
+m27546267640,4000,FALSE,2026-06-16,
+m33108322865,6000,TRUE,2026-07-01,2026-07-13
+m49409008196,5000,TRUE,2026-07-01,2026-07-14
+m85212358936,7100,TRUE,2026-07-16,2026-08-24
+m22765666081,4000,TRUE,2026-06-01,2026-08-24
+m48976179113,6500,TRUE,2026-08-28,2026-08-30
+m94995312692,3900,TRUE,2026-08-28,2026-10-23
+m77191555253,8500,TRUE,2026-08-30,2026-09-06
+m66965622943,5500,TRUE,2026-08-30,2026-09-06
+m10325834963,3700,TRUE,2026-09-02,2026-09-14
+m16564861194,10300,TRUE,2026-09-04,2026-09-14
+m80166352763,5800,TRUE,2026-09-07,2026-09-14
+m69629693721,4900,TRUE,2026-09-09,2026-09-11
+m67195819232,6200,TRUE,2026-09-16,2026-11-02
+m77075974898,8100,TRUE,2026-09-15,2026-10-05
+m38923635807,5600,TRUE,2026-09-18,2026-10-18
+m27188793981,7100,TRUE,2026-09-18,2026-10-05
+m10688996250,4500,TRUE,2026-09-20,2026-11-27
+m64125790281,4500,TRUE,2026-10-08,2026-10-31
+m73587809022,4200,TRUE,2026-10-08,2026-11-09
+m75183485490,5100,TRUE,2026-10-08,2026-10-31
+m74225853423,7100,TRUE,2026-10-19,2026-10-19
+m46008658025,7100,TRUE,2026-10-19,2026-11-25
+m38517555325,6900,TRUE,2026-10-19,2026-11-02
+m50722733470,7000,TRUE,2026-10-19,2026-11-05
+m41610114572,3500,TRUE,2026-10-19,2026-12-15
+m48224971673,7900,TRUE,2026-11-17,2026-11-18
+m56659733395,8400,TRUE,2026-11-08,2026-11-10
+m98941015822,7100,TRUE,2026-11-12,2026-11-12
+m72325714692,5000,TRUE,2026-11-11,2026-11-22
+m74872018046,3560,TRUE,2026-11-11,2026-12-14
+m79742306688,11500,TRUE,2026-11-11,2026-11-13
+m39570741952,5800,TRUE,2026-11-11,2026-11-18
+m89481492056,8100,TRUE,2026-11-29,2026-11-30
+m17195117219,6100,TRUE,2026-11-11,2026-11-19
+m44950006124,3500,FALSE,2026-11-11,
+m23182463281,5800,TRUE,2026-11-11,2026-11-18
+m62682903551,3000,FALSE,2026-11-18,
+m94669556335,6800,TRUE,2026-11-15,2026-11-18
+m78294053254,5800,TRUE,2026-11-17,2026-12-20
+m90280439148,6600,TRUE,2026-12-01,2026-12-14
+m82442499540,3800,TRUE,2026-11-18,2026-12-20
+m42950299539,8100,TRUE,2026-12-01,2026-12-15
+m99711052080,8400,FALSE,2026-11-30,
+m94974032109,5500,FALSE,2026-11-18,
+m99393640262,7500,FALSE,2026-11-29,
+m76498161214,5900,FALSE,2026-12-01,
+m35014767178,6400,TRUE,2026-11-29,2026-12-20
+m41900536224,5100,TRUE,2026-12-01,2026-12-07
+m79011571009,3300,FALSE,2026-12-01,
+m67048895117,4900,FALSE,2026-11-30,
+m92327333609,8600,TRUE,2026-11-30,2026-12-07
+m14136344968,6000,TRUE,2026-11-30,2026-12-20
+m41170072429,7500,TRUE,2026-12-01,2026-12-01
+m88851072522,6300,TRUE,2026-12-02,2026-12-15`;
+const parseCSV=t=>{const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=c}
+ if(f!==""||row.length){row.push(f);rows.push(row)}return rows};
+const toItems=csv=>{const [h,...r]=parseCSV(csv.trim());const k=n=>h.indexOf(n);
+ const all=r.filter(x=>/^m\d+$/.test((x[k("id")]||"").trim())).map(x=>{const sold=String(x[k("sold")]).toUpperCase()==="TRUE",sd=(x[k("sold_date")]||"").trim();
+  return{id:x[k("id")].trim(),price:+String(x[k("price")]).replace(/[^\d]/g,"")||0,listed:(x[k("listed")]||"").trim(),soldDate:sd,sold,stock:!sold&&!sd}})
+ .sort((a,b)=>a.listed.localeCompare(b.listed)).map((x,i)=>({...x,no:String(i+1).padStart(3,"0")}));
+ return all.filter(x=>x.sold||x.stock)};
+const loadItems=async()=>{if(SHEET_CSV){try{const r=await fetch(SHEET_CSV,{cache:"no-store"});if(r.ok){const it=toItems(await r.text());if(it.length)return it}}catch(e){}}return null};
+const SNAP_ITEMS=toItems(SNAPSHOT);
+let items=SNAP_ITEMS,live=false,f="stock",s="new";
+const yen=p=>"¥"+p.toLocaleString("ja-JP");
+const render=()=>{
+ const n={stock:items.filter(x=>x.stock).length,sold:items.filter(x=>x.sold).length,all:items.length};
+ for(const k in n)document.getElementById("c-"+k).textContent=n[k];
+ let l=items.filter(x=>f==="all"||(f==="sold"?x.sold:x.stock));
+ const key=x=>(x.sold?x.soldDate:x.listed)||x.listed;
+ l=[...l].sort(s==="low"?(a,b)=>a.price-b.price:s==="high"?(a,b)=>b.price-a.price:(a,b)=>key(b).localeCompare(key(a))||b.no.localeCompare(a.no));
+ document.getElementById("count").textContent=`> ${l.length} pieces  [${live?"live":"cached"}]`;
+ document.getElementById("grid").innerHTML=l.length?l.map(x=>`<a class="card${x.sold?" sold":""}" href="https://jp.mercari.com/item/${x.id}" rel="noopener">
+<div class="ph"><span class="no">N°${x.no}</span>Item photo${x.sold?'<span class="stamp">SOLD</span>':""}</div>
+<div class="row"><span>N°${x.no}</span><b>${yen(x.price)}</b></div>
+<span class="go">${x.sold?"sold out":"view on mercari →"}</span></a>`).join(""):'<p class="empty">> no pieces here yet_</p>';
+ return n};
+const bind=(attr,set)=>document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(`[data-${attr}]`).forEach(o=>o.setAttribute("aria-pressed",o===b));set(b.dataset[attr]);render()}));
+bind("f",v=>f=v);bind("s",v=>s=v);let n=render();
+const t=document.getElementById("term");let i=0;
+const type=()=>{const line=`> ls ./stock  ${n.stock} pieces`;t.innerHTML=line.slice(0,i)+'<span class="cur"></span>';if(i++<line.length)setTimeout(type,55)};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)i=99;type();
+loadItems().then(it=>{if(it){items=it;live=true;n=render();if(i>30)type()}});
+}
+</script>

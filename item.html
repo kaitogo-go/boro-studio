@@ -25,6 +25,7 @@ nav div a{height:44px;display:inline-flex;align-items:center;padding:0 12px;font
 .wrap{display:grid;gap:24px;padding-top:16px;padding-bottom:40px}
 .gal{position:relative}
 .frame{position:relative}
+.ph0{display:flex;align-items:center;justify-content:center;aspect-ratio:1;font-family:"VT323",monospace;font-size:22px;color:var(--blue);flex:0 0 100%}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--l)}
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:none;width:100%;aspect-ratio:1/1;scroll-snap-align:start;position:relative;display:grid;place-items:center;color:var(--blue)}
@@ -204,7 +205,7 @@ const render=items=>{
    const im=new Image();im.alt=`${title}, photo ${n}`;im.decoding="async";im.src=IMGN(x.id,n);
    const t=document.createElement("button");t.type="button";t.setAttribute("aria-label","Photo "+n);
    const ti=new Image();ti.alt="";ti.src=IMGN(x.id,n);t.appendChild(ti);
-   im.onerror=()=>{s.remove();t.remove();count()};ti.onerror=()=>{};
+   im.onerror=()=>{s.remove();t.remove();if(!slides.children.length){const p=document.createElement("div");p.className="ph0";p.textContent="photos on Mercari";slides.appendChild(p)}count()};ti.onerror=()=>{};
    t.addEventListener("click",()=>slides.scrollTo({left:s.offsetLeft,behavior:"smooth"}));
    s.appendChild(im);slides.appendChild(s);thumbs.appendChild(t);
   }
@@ -216,7 +217,7 @@ const render=items=>{
  document.getElementById("more").innerHTML=more.map(m=>`<a href="item.html?id=${m.id}"><div class="ph"><img src="${IMG(m.id)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="r"><span>${m.name?esc2(m.name):"N°"+m.no}</span><b>${yen(m.price)}</b></div></a>`).join("");
 };
 const cur=()=>Math.round(slides.scrollLeft/(slides.clientWidth||1));
-const count=()=>{const k=slides.children.length;const i=Math.min(cur(),k-1);cnt.textContent=k?`${String(i+1).padStart(2,"0")} / ${String(k).padStart(2,"0")}`:"";
+const count=()=>{const k=slides.querySelectorAll("img").length;const i=Math.min(cur(),k-1);cnt.textContent=k?`${String(i+1).padStart(2,"0")} / ${String(k).padStart(2,"0")}`:"";
  [...thumbs.children].forEach((t,j)=>t.setAttribute("aria-current",j===i))};
 slides.addEventListener("scroll",()=>requestAnimationFrame(count),{passive:true});
 const go=d=>slides.scrollBy({left:d*slides.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});

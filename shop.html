@@ -195,7 +195,7 @@ const CH="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&*";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scramble=el=>{const t=el.dataset.t;let f=0;const iv=setInterval(()=>{f++;el.textContent=t.split("").map((c,j)=>/[\s\/.]/.test(c)||f>4+j*.9?c:CH[Math.random()*CH.length|0]).join("");if(f>6+t.length){clearInterval(iv);el.textContent=t}},40)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);scramble(e.target)}}),{threshold:1,rootMargin:"0px 0px -10% 0px"});
-const watchNames=()=>{io.disconnect();if(reduce)return;document.querySelectorAll("#grid .nm").forEach(el=>{el.dataset.t=el.textContent;el.setAttribute("aria-label",el.dataset.t);io.observe(el)})};
+const watchNames=()=>{io.disconnect();if(reduce)return;document.querySelectorAll("#grid .nm").forEach(el=>{el.dataset.t=el.textContent;el.setAttribute("aria-label",el.dataset.t);el.textContent=el.dataset.t.replace(/\S/g,"-");io.observe(el)})};
 const bind=(attr,set)=>document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.addEventListener("click",()=>{
  document.querySelectorAll(`[data-${attr}]`).forEach(o=>o.setAttribute("aria-pressed",o===b));set(b.dataset[attr]);render()}));
 bind("f",v=>f=v);bind("s",v=>s=v);let n={stock:0};

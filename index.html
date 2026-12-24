@@ -61,6 +61,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:3px}
 h1.gl{animation:gl 5s steps(1) infinite}
 @keyframes gl{0%,94%,100%{transform:none;text-shadow:none}95%{transform:translateX(-6px);text-shadow:5px 0 #ff2b2b}96%{transform:translateX(5px);text-shadow:-5px 0 #fff,4px 0 #ff2b2b}97%{transform:translateX(-3px);text-shadow:3px 0 #ff2b2b}98%{transform:none;text-shadow:-3px 0 #ff2b2b}99%{text-shadow:none}}
 @media(prefers-reduced-motion:reduce){h1.gl{animation:none}}
+.look{position:relative;background:#111}
+.lk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lk::-webkit-scrollbar{display:none}
+.lk img{flex:none;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;scroll-snap-align:start;display:block}
+.lkno{position:absolute;left:0;bottom:0;background:var(--blue);color:#fff;padding:2px 10px;font-size:20px}
+@media(min-width:760px){.lk{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}.lk img{width:100%;aspect-ratio:2/3}.lkno{display:none}}
 </style>
 
 <section class="top"><div class="in">
@@ -70,7 +76,15 @@ h1.gl{animation:gl 5s steps(1) infinite}
 <a class="circle" href="#drop" aria-label="Shop the drop"><svg width="26" height="26" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg></a></div>
 </div></section>
 
-<!-- hero photo: hidden until the new shoot is ready --><div class="photo" style="display:none">Hero photo, full width</div>
+<section class="look" aria-label="Lookbook">
+<div class="lk" id="lk">
+<img src="img/look1.jpg" alt="adidas boro sweat, navy, worn" width="1200" height="1800">
+<img src="img/look2.jpg" alt="adidas boro hoodie, navy, worn" width="1200" height="1800" loading="lazy">
+<img src="img/look3.jpg" alt="adidas boro sweat, side view" width="1200" height="1800" loading="lazy">
+<img src="img/look4.jpg" alt="adidas boro hoodie, gray" width="1200" height="1800" loading="lazy">
+</div>
+<span class="lkno" id="lkno" aria-hidden="true">LOOK 01 / 04</span>
+</section>
 
 <section class="drops" id="drop">
 <div class="in head"><h2 class="w">DROP 12</h2><a href="shop.html">All items</a></div>
@@ -95,6 +109,9 @@ h1.gl{animation:gl 5s steps(1) infinite}
 </footer>
 
 <script>
+{const lk=document.getElementById("lk"),no=document.getElementById("lkno"),n=lk.children.length;
+lk.addEventListener("scroll",()=>{const i=Math.round(lk.scrollLeft/lk.clientWidth);no.textContent=`LOOK ${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}`},{passive:true})}
+
 {
 /* ---- Sheet sync ----
    SHEET_CSV: the "サイト用" tab's Publish-to-web CSV URL. Empty = use SNAPSHOT below. */
@@ -193,10 +210,9 @@ const L=lines[li].join(""),d=rows[li];if(ci<=L.length){d.textContent=L.slice(0,c
 const startNews=()=>{lines=lineSet();if(matchMedia("(prefers-reduced-motion: reduce)").matches){rows.forEach((d,i)=>done(d,lines[i]));rows[2].appendChild(cur)}else type()};
 const rail=document.getElementById("rail");
 const IMG=id=>`https://static.mercdn.net/item/detail/orig/photos/${id}_1.jpg`;
-const hero=document.querySelector(".photo");
 const drawRail=items=>{const l=items.filter(x=>x.stock).sort((a,b)=>b.listed.localeCompare(a.listed)||b.no.localeCompare(a.no)).slice(0,8);
  rail.innerHTML=l.map(x=>`<a class="item" href="item.html?id=${x.id}"><div class="ph"><img src="${IMG(x.id)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="meta"><span>${x.name?esc(x.name):"N°"+x.no}</span><b>¥${x.price.toLocaleString("ja-JP")}</b></div></a>`).join("")};
-const drawHero=items=>{const x=items.filter(x=>x.stock).sort((a,b)=>b.listed.localeCompare(a.listed))[0];if(x)hero.innerHTML=`<img src="${IMG(x.id)}" alt="" onerror="this.remove()">`};
+const drawHero=()=>{};
 let got=false;const boot=it=>{setNews(it);drawRail(it);drawHero(it)};
 const tm=setTimeout(()=>{if(!got){got=true;boot(SNAP_ITEMS);startNews()}},2500);
 loadItems().then(it=>{clearTimeout(tm);if(!got){got=true;boot(it||SNAP_ITEMS);startNews()}else if(it)boot(it)});

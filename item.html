@@ -30,7 +30,7 @@ nav div a{height:44px;display:inline-flex;align-items:center;padding:0 12px;font
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:none;width:100%;aspect-ratio:1/1;scroll-snap-align:start;position:relative;display:grid;place-items:center;color:var(--blue)}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sold .slide img{filter:grayscale(1)}
+.sold .slide:not(.look) img{filter:grayscale(1)}
 .cnt{position:absolute;right:10px;bottom:10px;background:var(--blue);color:#fff;padding:2px 8px;font-size:19px}
 .no{position:absolute;left:0;top:0;background:var(--blue);color:#fff;padding:2px 8px;font-size:19px;z-index:1}
 .stamp{position:absolute;left:0;right:0;bottom:0;background:#111;color:#fff;text-align:center;padding:6px 0;font-size:28px;line-height:34px;letter-spacing:.3em;z-index:1}
@@ -186,6 +186,8 @@ const SNAP_ITEMS=toItems(SNAPSHOT);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const IMG=id=>`https://static.mercdn.net/item/detail/orig/photos/${id}_1.jpg`;
 const IMGN=(id,n)=>`https://static.mercdn.net/item/detail/orig/photos/${id}_${n}.jpg`;
+// styling photos shown after the Mercari photos, per item id
+const LOOKS={"m26502083679":4};
 const MAXP=20,yen=p=>"¥"+p.toLocaleString("ja-JP");
 const want=new URLSearchParams(location.search).get("id");
 const fmt=d=>d?d.replace(/-/g,"."):"--";
@@ -215,6 +217,14 @@ const render=items=>{
    const t=document.createElement("button");t.type="button";t.setAttribute("aria-label","Photo "+n);
    const ti=new Image();ti.alt="";ti.src=IMGN(x.id,n);t.appendChild(ti);
    im.onerror=()=>{s.remove();t.remove();if(!slides.children.length){const p=document.createElement("div");p.className="ph0";p.textContent="photos on Mercari";slides.appendChild(p)}count()};ti.onerror=()=>{};
+   t.addEventListener("click",()=>slides.scrollTo({left:s.offsetLeft,behavior:"smooth"}));
+   s.appendChild(im);slides.appendChild(s);thumbs.appendChild(t);
+  }
+  for(let n=1;n<=(LOOKS[x.id]||0);n++){
+   const src=`img/items/${x.id}_s${n}.jpg`,s=document.createElement("div");s.className="slide look";
+   const im=new Image();im.alt=`${title}, styled ${n}`;im.decoding="async";im.loading="lazy";im.src=src;
+   const t=document.createElement("button");t.type="button";t.setAttribute("aria-label","Styled photo "+n);
+   const ti=new Image();ti.alt="";ti.loading="lazy";ti.src=src;t.appendChild(ti);
    t.addEventListener("click",()=>slides.scrollTo({left:s.offsetLeft,behavior:"smooth"}));
    s.appendChild(im);slides.appendChild(s);thumbs.appendChild(t);
   }

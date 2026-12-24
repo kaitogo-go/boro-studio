@@ -79,9 +79,9 @@ h1.gl{animation:gl 5s steps(1) infinite}
 <section class="look" aria-label="Lookbook">
 <div class="lk" id="lk">
 <img src="img/look1.jpg" alt="adidas boro sweat, navy, worn" width="1200" height="1800">
+<img src="img/look4.jpg" alt="adidas boro hoodie, gray" width="1200" height="1800">
 <img src="img/look2.jpg" alt="adidas boro hoodie, navy, worn" width="1200" height="1800" loading="lazy">
 <img src="img/look3.jpg" alt="adidas boro sweat, side view" width="1200" height="1800" loading="lazy">
-<img src="img/look4.jpg" alt="adidas boro hoodie, gray" width="1200" height="1800" loading="lazy">
 </div>
 <span class="lkno" id="lkno" aria-hidden="true">LOOK 01 / 04</span>
 </section>
@@ -110,7 +110,14 @@ h1.gl{animation:gl 5s steps(1) infinite}
 
 <script>
 {const lk=document.getElementById("lk"),no=document.getElementById("lkno"),n=lk.children.length;
-lk.addEventListener("scroll",()=>{const i=Math.round(lk.scrollLeft/lk.clientWidth);no.textContent=`LOOK ${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}`},{passive:true})}
+const idx=()=>Math.round(lk.scrollLeft/lk.clientWidth);
+lk.addEventListener("scroll",()=>{no.textContent=`LOOK ${String(idx()+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}`},{passive:true});
+// auto-advance every 3s on the swipe layout; a touch pauses it for 6s; off when hidden or reduced motion
+let vis=false,hold=0;new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.5}).observe(lk);
+const pause=()=>{hold=Date.now()+6000};["pointerdown","touchstart","wheel"].forEach(t=>lk.addEventListener(t,pause,{passive:true}));
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{
+ if(!vis||document.hidden||Date.now()<hold||lk.scrollWidth<=lk.clientWidth+2)return;
+ lk.scrollTo({left:((idx()+1)%n)*lk.clientWidth,behavior:"smooth"})},3000)}
 
 {
 /* ---- Sheet sync ----

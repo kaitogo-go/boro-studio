@@ -186,8 +186,8 @@ const SNAP_ITEMS=toItems(SNAPSHOT);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const IMG=id=>`https://static.mercdn.net/item/detail/orig/photos/${id}_1.jpg`;
 const IMGN=(id,n)=>`https://static.mercdn.net/item/detail/orig/photos/${id}_${n}.jpg`;
-// styling photos shown after the Mercari photos, per item id
-const LOOKS={"m26502083679":4};
+// styling photos per item id: front = before the Mercari photos, back = after (numbers = img/items/{id}_sN.jpg)
+const LOOKS={"m26502083679":{front:[2,4],back:[1,3]}};
 const MAXP=20,yen=p=>"¥"+p.toLocaleString("ja-JP");
 const want=new URLSearchParams(location.search).get("id");
 const fmt=d=>d?d.replace(/-/g,"."):"--";
@@ -211,6 +211,15 @@ const render=items=>{
  document.getElementById("buyT").textContent=x.sold?"SOLD OUT · SEE ON MERCARI":"BUY ON MERCARI";
  if(shownId!==x.id){shownId=x.id;
   slides.innerHTML="";thumbs.innerHTML="";
+  const look=n=>{
+   const src=`img/items/${x.id}_s${n}.jpg`,s=document.createElement("div");s.className="slide look";
+   const im=new Image();im.alt=`${title}, styled`;im.decoding="async";im.src=src;
+   const t=document.createElement("button");t.type="button";t.setAttribute("aria-label","Styled photo");
+   const ti=new Image();ti.alt="";ti.src=src;t.appendChild(ti);
+   t.addEventListener("click",()=>slides.scrollTo({left:s.offsetLeft,behavior:"smooth"}));
+   s.appendChild(im);slides.appendChild(s);thumbs.appendChild(t);
+  };
+  (LOOKS[x.id]?.front||[]).forEach(look);
   for(let n=1;n<=MAXP;n++){
    const s=document.createElement("div");s.className="slide";s.dataset.n=n;
    const im=new Image();im.alt=`${title}, photo ${n}`;im.decoding="async";im.src=IMGN(x.id,n);
@@ -220,14 +229,7 @@ const render=items=>{
    t.addEventListener("click",()=>slides.scrollTo({left:s.offsetLeft,behavior:"smooth"}));
    s.appendChild(im);slides.appendChild(s);thumbs.appendChild(t);
   }
-  for(let n=1;n<=(LOOKS[x.id]||0);n++){
-   const src=`img/items/${x.id}_s${n}.jpg`,s=document.createElement("div");s.className="slide look";
-   const im=new Image();im.alt=`${title}, styled ${n}`;im.decoding="async";im.loading="lazy";im.src=src;
-   const t=document.createElement("button");t.type="button";t.setAttribute("aria-label","Styled photo "+n);
-   const ti=new Image();ti.alt="";ti.loading="lazy";ti.src=src;t.appendChild(ti);
-   t.addEventListener("click",()=>slides.scrollTo({left:s.offsetLeft,behavior:"smooth"}));
-   s.appendChild(im);slides.appendChild(s);thumbs.appendChild(t);
-  }
+  (LOOKS[x.id]?.back||[]).forEach(look);
   document.querySelectorAll("#frame .stamp").forEach(e=>e.remove());
   if(x.sold){const st=document.createElement("span");st.className="stamp";st.textContent="SOLD";document.getElementById("frame").appendChild(st)}
   count();

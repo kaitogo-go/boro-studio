@@ -187,7 +187,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const IMG=id=>`https://static.mercdn.net/item/detail/orig/photos/${id}_1.jpg`;
 const IMGN=(id,n)=>`https://static.mercdn.net/item/detail/orig/photos/${id}_${n}.jpg`;
 // styling photos per item id: front = before the Mercari photos, back = after (numbers = img/items/{id}_sN.jpg)
-const LOOKS={"m26502083679":{front:[2,4],back:[1,3]}};
+const LOOKS={"m26502083679":{front:[2,4,1,3],back:[]}};
 const MAXP=20,yen=p=>"¥"+p.toLocaleString("ja-JP");
 const want=new URLSearchParams(location.search).get("id");
 const fmt=d=>d?d.replace(/-/g,"."):"--";
